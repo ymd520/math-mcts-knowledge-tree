@@ -12,6 +12,20 @@
 - 默认参数实测（种子傅里叶变换）：池 1460 个概念，实际评过 1242 个，配对评分 102002 次，用时 1.32 秒，链 160 条、融合 20 条，最高链 5 叶（傅里叶变换 × 期望与方差 × 梯度下降 × 图的谱 × Eells-Sampson 存在定理，3.632）；去 curated 模式最高链 2.346（傅里叶变换 × 图的谱 × 主成分分析 × Eells-Sampson 存在定理 × Karmarkar 内点法，谱/核/优化主题簇，无 curated 步）。如实说明：广度与深度目标已达成，但链分高仍不等于新定理，顶链仍由已知对或主题簇承载，需证明/反例/文献核查才算进展。
 - `tests/test_deep_collision.py` ALL DEEP COLLISION TESTS PASSED；`tests/test_mcts.py` ALL TESTS PASSED；`tests/test_intuition.py` ALL INTUITION TESTS PASSED；`python3 -m math_mcts info` 完整性自检通过。
 
+## [1.17.31] - 2026-11-30
+
+### 新增
+- 每日扩充：新增 200 条重要知识（LV46428–LV46627），7 大领域覆盖（数学基础 29 / 代数 29 / 分析 29 / 几何与拓扑 29 / 概率与统计 28 / 离散数学 28 / 计算与优化 28），全库 26375 → 26575（含补充包共 27244）。类型：概念 95、定理 42、思路 21、推论 14、公式 14、方法 7、算法 6、分布 1；level：L1 27、L2 71、L3 64、L4 31、L5 7，每域 L1–L2 均 ≥13 条；tags 核心 14（一致性强度、哥德尔-罗瑟不完备定理、标准基、齐次方程组、二重积分的一般换元、马尔可夫-角谷不动点定理、德拉姆复形、垂径定理的逆定理、Polya一致收敛定理、Kruskal的OLS与GLS等价定理、图的度、字母表、度量嵌入、Bourgain 嵌入定理）、重要其余。分支只用已有分支名，未发明新分支；prereq 只指已入库 id，新条 prereq 零悬空、零指向本批 id。
+- 跨领域碰撞 +3（158 条）：无穷图必含无穷团或独立集×任意大有限模型蕴含无限模型（LV46595×LV46452，两者都是"有限蕴含无限"的论证，紧致性是其逻辑版本）、对数和不等式×Copula的密度（LV46597×LV46559，互信息非负就是对数和不等式的一个实例）、马尔可夫-角谷不动点定理×有限群复表示的酉化（LV46500×LV46480，两者都靠"平均"造出不变对象）。
+
+### 修正
+- 抽查 8 条旧条目（LV46400、LV46300、LV46200、LV46100、LV46000、LV45900、LV45800、LV45700）定义与公式逐条核对无明确错误，未作改动。
+- 中央复核换题 41 槽（首轮 40 + 补换 1）：精确撞车 42 条命中 28 槽——概率域 17 槽全是已入库的经典定理/分布（Glivenko-Cantelli、Gauss-Markov、Bernstein-von Mises、BDG 不等式、Marchenko-Pastur、Doob-Meyer、Galton-Watson、Kruskal-Wallis、PR曲线、Fréchet-Hoeffding、OU过程、Nelson-Aalen、Anderson-Darling、Yule-Walker、Chapman-Kolmogorov、Tracy-Widom、Chen-Stein，皆为 -/– 破折号差异漏查），其余为 K₀群、佩龙-弗罗贝尼乌斯定理、赫尔维茨公式、Brouwer 不动点定理、Romberg 积分法、QR 算法、逆否等价式/周角/正弦定理（撞补充包）、埃德蒙兹-加莱分解定理（词序调换）；紧密子串精筛 126 命中逐条按定义裁决，又换 12 槽——线性张成（定义与 LV42257 生成子空间逐字相同）、科恩-塞登伯格定理（与 LV33421 同一陈述）、Maschke定理的推论与最大模原理的推论（复述父定理）、切线性质（大半复述 LV41117 圆的切线性质）、非负上鞅收敛定理与拟阵基等势性（复述父概念定义）、Wald区间（即 B7P0311 大样本 Wald 区间）、残差网络（与 LV32494 定义相同）、费马平方和定理（即 LV31641 平方和定理）、香农熵公式（即 PR169 香农熵）、拉姆齐数R(3,3)等于6（B7D0343/LV20362/LV30864 三条已述）、泛性质的唯一性（复述 LV34993 定义）、批内重名贪心法。换题后核心 5 槽由新题接替（标准基、马尔可夫-角谷不动点定理、垂径定理的逆定理、Polya一致收敛定理、Kruskal的OLS与GLS等价定理）。教训：概率域上一轮给的 11 个"已核查干净"候选重筛后 9 个撞车（Shapiro-Wilk、Jarque-Bera、Breusch-Pagan、Durbin-Watson、Box-Cox、Horvitz-Thompson、Johansen、最近邻分类、高斯向量的性质），只查本领域名录、不做英文归一化（-/–、重音、所有格、译名）必然漏撞；去重必须以 knowledge.json 全库为准、中英文归一化、补充包同查、定稿后用原名重筛一遍。
+
+### 验证
+- 中央复核：200 条 id 连续无断号（LV46428–LV46627）；全库中文精确名/中文归一化名/英文归一化名/英文词序名/补充包名/深表标题逐条查重 + 中英文子串近查 + 长度差 ≤3 的紧密子串精筛。换题后精确查重 0 命中；紧密筛 126 命中逐条按定义裁决，保留的均为概念 vs 其性质/判定/特例/应用/方法等不同陈述（例：标准基 vs 基的一般概念、可测基数的刻画 vs 可测基数的超滤定义、无界自伴算子 vs 有界自伴算子、雅可比四平方和定理的计数公式 vs 四平方和定理的存在性、半圆分布 vs Wigner半圆律的收敛断言、Copula的密度 vs Copula函数本身）。
+- `python3 -m math_mcts info` 完整性自检通过（精选 26575 条，含补充包共 27244 条）；`tests/test_mcts.py` ALL TESTS PASSED；`tests/test_intuition.py` ALL INTUITION TESTS PASSED；`tests/test_deep_collision.py` ALL DEEP COLLISION TESTS PASSED。
+
 ## [1.17.30] - 2026-11-29
 
 ### 新增
